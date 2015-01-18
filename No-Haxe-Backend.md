@@ -3,23 +3,33 @@ Head over to haxe.org and you will not find many or any examples of the code gen
 
 Rusthon vs Haxe
 ---------------
-Below is an example of the difference between the output of Rusthon vs Haxe.
+Below is an example of the difference between the C++ output of Rusthon and Haxe.
+A class in Rusthon maps directly to a C++ class, the input is 3 lines long, and the output is 7 lines of C++.
 
 Rusthon Input
 -------------
 ```python
-
+class HelloWorld:
+	def mymethod(self):
+		print("hello world")
 ```
 
 Rusthon C++ Output
 --------------
+note the Rusthon helper functions (not used here) are not included below, they total about 100 lines of extra C++ code.
 ```c++
-
-
+class HelloWorld {
+  public:
+	void mymethod();
+};
+void HelloWorld::mymethod() {
+	std::cout << std::string("hello world") << std::endl;
+}
 ```
 
 Haxe Input
 ----------
+The same class in Haxe is 5 lines long, and expands to 104 lines of C++.
 ```haxe
 class HelloWorld {
   static public function main():Void {
@@ -29,6 +39,9 @@ class HelloWorld {
 ```
 
 Haxe C++ Output
+---------------
+Haxe generates 15 different files, build files, includes and C++ source files, in total 24kB.
+Only HelloWorld.cpp is shown below.
 ```c++
 #include <hxcpp.h>
 
