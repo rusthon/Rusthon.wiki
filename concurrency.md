@@ -44,7 +44,7 @@ channel types
 --------
 Most often you are going to pass along your channels to other functions, here is the syntax to type function arguments.
 
-sender type
+**sender type**
 ```python
 def wrapper( sender: chan Sender<int> ):
 ```
@@ -53,7 +53,7 @@ above `chan Sender<int>` for each backend becomes:
 * (rust) `Receiver<int>`
 * (go) `chan int`
 
-receiver type
+**receiver type**
 ```python
 def wrapper( recver: chan Receiver<int> ):
 ```
