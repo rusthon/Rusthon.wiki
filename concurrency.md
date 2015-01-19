@@ -74,3 +74,16 @@ spawn( my_wrapper(x,y,z) )
 * (go) `go my_wrapper(x,y,z)`
 
 https://github.com/rusthon/Rusthon/blob/master/regtests/rust/chan_universal_style.py
+
+select
+------
+TODO: fix the rust and c++ backend channel select
+```go
+	select:
+		case x = <- A:
+			y += x
+		case x = <- B:
+			y += x
+```
+https://github.com/rusthon/Rusthon/blob/master/regtests/go/go_select.py
+https://github.com/rusthon/Rusthon/blob/master/regtests/rust/rust_select.py
