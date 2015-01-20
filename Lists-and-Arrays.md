@@ -38,6 +38,14 @@ def myfunc( a: []int ):
 ```
 Above `a` is typed as a vector of integers.  If you are coming from Go or C++ this may look incorrect, because it looks like the function takes a copy of the array, and so appending to it the result would not appear in the caller - this is not pythonic.  In Rusthon, just like Python, a vector is always passed by reference (not a copy) from the caller to the called function.  The shared pointer is implicit, in the C++ backend `a:[]int` becomes `std::shared_ptr<std::vector<int>> a`.
 
+array of arrays
+---------------
+```go
+a = [][]int()
+```
+
 .append
 -------
-The `.append` method is a special case, and a reserved method name.  Rusthon assumes that for any object, when calling its `append` method, that it is a vector of some type, and needs to be translated to the backend's native method call.  For example, with the C++ backend it becomes `.push_back`. 
+The `.append` method is translated into the proper method call for the native vector type.  In C++ it becomes `.push_back`.
+**TODO**
+*fix hack in rust and c++ backend where `.append` is a special case.
