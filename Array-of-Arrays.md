@@ -17,18 +17,12 @@ https://github.com/rusthon/Rusthon/blob/master/regtests/c%2B%2B/array_of_arrays.
 	)
 ```
 
-**TODO Objects**
-`None` can be used in the sub-vector in place of an `A` instance.
+2D Array of Objects
+--------------
 ```python
-class A: pass
-
-arr = [][]A(
-    (A(), A()),
-    (None, A()),
-    None,
-)
+arr = [][]A( ... )
 ```
-
+https://github.com/rusthon/Rusthon/blob/master/regtests/c%2B%2B/array_of_arrays_objects.py
 
 3D Array
 --------
