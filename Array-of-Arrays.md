@@ -19,8 +19,8 @@ https://github.com/rusthon/Rusthon/blob/master/regtests/c%2B%2B/array_of_arrays.
 
 2D Array of Objects
 --------------
-```python
-arr = [][]A( ... )
+```go
+arr = [][]MyClass( ... )
 ```
 https://github.com/rusthon/Rusthon/blob/master/regtests/c%2B%2B/array_of_arrays_objects.py
 
