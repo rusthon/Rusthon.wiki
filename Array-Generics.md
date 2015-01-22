@@ -1,6 +1,6 @@
 C++ Backend Generics
 --------------------
-C++ supports looping over an array of objects, where each item in the array may be a different subclass, as long as they all share a common base class, and the array is typed as the base class.  This is not a problem until you want to call a method that is only defined on one of the subclasses.  To workaround this problem you can use `if isinstance(item,MyClass)` inside the loop to catch any items of that class, and use data members and methods unique to that subclass.
+C++ supports looping over an array of objects, where each item in the array may be a different subclass, as long as they all share a common base class, and the array is typed as the base class.  This is not a problem until you want to call a method that is only defined on one of the subclasses.  To workaround this problem you can use `if isinstance(item,MyClass)` inside the loop to catch any items of that class, and use data members and methods unique to that subclass inside the if-block.
 https://github.com/rusthon/Rusthon/blob/master/examples/array_generics.md
 
 ```python
