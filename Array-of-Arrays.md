@@ -17,6 +17,13 @@ https://github.com/rusthon/Rusthon/blob/master/regtests/c%2B%2B/array_of_arrays.
 	)
 ```
 
+A function that returns a variable sized 2D vector of integers
+```python
+def F() -> [][]int:
+   arr = [][]int( (1,2,3), (4,5) )
+
+```
+
 2D Array of Objects
 --------------
 ```go
