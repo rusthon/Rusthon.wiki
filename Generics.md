@@ -68,3 +68,42 @@ int my_generic(std::shared_ptr<B> g) {
 ```
 
 https://github.com/rusthon/Rusthon/blob/master/regtests/c%2B%2B/generics_subclasses.py
+
+multiple arguments
+------------------
+If your function takes multiple arguments that are subclasses, watch out, because this can lead to generating lots of code, because the translator generates each possible combination.
+```python
+def my_generic2( g1:A, g2:A ) ->int:
+	return g1.method1() * g2.method1()
+
+```
+**c++ output**
+```c++
+int my_generic2(std::shared_ptr<A> g1, std::shared_ptr<A> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<C> g1, std::shared_ptr<C> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<B> g1, std::shared_ptr<B> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<B> g1, std::shared_ptr<C> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<B> g1, std::shared_ptr<A> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<C> g1, std::shared_ptr<A> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<A> g1, std::shared_ptr<C> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<C> g1, std::shared_ptr<B> g2) {
+	return (g1->method1() * g2->method1());
+}
+int my_generic2(std::shared_ptr<A> g1, std::shared_ptr<B> g2) {
+	return (g1->method1() * g2->method1());
+}
+```
