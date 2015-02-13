@@ -1,5 +1,7 @@
 Installing Java2Python
 ----------------------
+you will need our fork of java2python configured to output Rusthon syntax.
+requires python2.
 ```bash
 cd
 git clone https://github.com/rusthon/java2python.git
