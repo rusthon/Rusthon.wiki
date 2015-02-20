@@ -1,4 +1,23 @@
-Installing Java2Python
+Calling Java from Rusthon
+-------------------------
+The JavaVM library can be linked with your output exe by using `import jvm`, and java classes exposed by wrapping them in XML using Giws.
+https://github.com/opencollab/giws/
+
+import the `jvm` module and load the java packages with `jvm.namespace` to import those classes into this namespace.
+```python
+import jvm
+jvm.namespace('org.mypackage')
+```
+
+java objects are created by calling the `jvm` module.
+```python
+ob = jvm(MyJavaClass())
+```
+
+https://github.com/rusthon/Rusthon/blob/master/examples/java_giws.md
+
+
+Experimental - Java to Rusthon Translation
 ----------------------
 you will need our fork of java2python configured to output Rusthon syntax.
 requires python2.
