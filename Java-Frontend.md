@@ -16,4 +16,12 @@ ob = jvm(MyJavaClass())
 
 https://github.com/rusthon/Rusthon/blob/master/examples/java_giws.md
 
+Loading External Jar
+---------------------
+`jvm.load` imports jar files into the JVM.
+Example that shows how to load Jython into Rusthon.
+https://github.com/rusthon/Rusthon/blob/master/examples/giws_jython.md
+```python
+jvm.load("jython.jar")
+```
 
