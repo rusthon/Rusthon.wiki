@@ -1,6 +1,17 @@
 CPython
 -------
-links your final executeable to libpython.
+Links your final executeable to libpython.
+
+Import the `cpython` module, first initalize this returns the python-thread-state and releases the GIL.
+At the end of your program you need to pass the thread state to `cpython.finalize`.
+```python
+import cpython
+def main():
+  ts = cpython.initalize()
+  with gil:
+    do stuff with PythonVM
+  cpython.finalize(ts)
+```
 
 Syntax
 -------
