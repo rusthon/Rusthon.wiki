@@ -1,3 +1,6 @@
+![cpythonintegration](http://rusthon.github.io/Rusthon/images/CPythonRusthonC++.svg)
+
+
 Embed CPython in C++ Exe
 -------
 Links your final executeable to libpython.
