@@ -1,10 +1,20 @@
 CPython
 -------
 links your final executeable to libpython.
-special syntax `->` for PyObjects.
 
-TODO: update this wiki
+Syntax
+-------
+`->` is special syntax for PyObjects that is used inplace of the normal dot `.` operator.
+Below calls `somemethod` on pyob.
+```c++
+pyob->somemethod()
+```
 
+All code that interacts with the PythonVM needs to be blocked inside a `with gil:` block. 
+```python
+with gil:
+   pyob->method()
+```
 
 https://github.com/rusthon/Rusthon/blob/master/examples/cpython_embed.md
 
