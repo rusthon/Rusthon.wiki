@@ -1,4 +1,4 @@
-CPython
+Embed CPython in C++ Exe
 -------
 Links your final executeable to libpython.
 
