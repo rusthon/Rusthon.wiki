@@ -38,3 +38,5 @@ a = pyob->method() as int
 https://github.com/rusthon/Rusthon/blob/master/examples/cpython_embed.md
 
 https://github.com/rusthon/Rusthon/blob/master/examples/cpython_multithreaded.md
+
+https://github.com/rusthon/Rusthon/blob/master/examples/cpython_numpy.md
