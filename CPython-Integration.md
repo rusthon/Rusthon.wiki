@@ -51,7 +51,28 @@ pyob->method( x as pyint, y as pystring )
 CPython Builtins
 ----------------
 
-* pytype
+* `pytype`
  returns the name of the object type as a string (std::string).  This is the same as in normal python  `type(o).__name__`.
-* ispyinstance
+* `ispyinstance`
  returns true or false if the PyObject is that type, if used in an if-test then the test target will be converted to a native C++ type in the if-body.
+* `len` returns the length of the python list or other object, same as calling `len(o)` in regular python.
+
+Lists and Iteration
+-------------------
+You can iterate over a Python list using it as an iterator.
+```python
+for pyob in a->somelist:
+```
+Iterate and cast to a native C++ type.  The list must contain only that type
+```python
+for pyob as int in a->somelist:
+```
+
+Iterate and cast to a native C++ type, if possible.  The list may contain mixed types.
+```python
+for pyob in a->somelist:
+    if ispyinstance(pyob, int):
+    elif ispyinstance(pyob, string):
+```
+
+
