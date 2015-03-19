@@ -16,6 +16,12 @@ def main():
   cpython.finalize(ts)
 ```
 
+Examples
+--------
+* [simple](https://github.com/rusthon/Rusthon/blob/master/examples/cpython_embed.md)
+* [multi-threaded](https://github.com/rusthon/Rusthon/blob/master/examples/cpython_multithreaded.md)
+* [numpy](https://github.com/rusthon/Rusthon/blob/master/examples/cpython_numpy.md)
+
 Syntax
 -------
 `->` is special syntax for PyObjects that is used inplace of the normal dot `.` operator.
@@ -35,8 +41,17 @@ Conversion back to C++ native types.  Below would convert the result of `method`
 a = pyob->method() as int
 ```
 
-https://github.com/rusthon/Rusthon/blob/master/examples/cpython_embed.md
+Conversion o a C++ native type to a Python Object type, prefix `py` to the type.
+```python
+x = 1
+y = "hi"
+pyob->method( x as pyint, y as pystring )
+```
 
-https://github.com/rusthon/Rusthon/blob/master/examples/cpython_multithreaded.md
+CPython Builtins
+----------------
 
-https://github.com/rusthon/Rusthon/blob/master/examples/cpython_numpy.md
+* pytype
+ returns the name of the object type as a string (std::string).  This is the same as in normal python  `type(o).__name__`.
+* ispyinstance
+ returns true or false if the PyObject is that type, if used in an if-test then the test target will be converted to a native C++ type in the if-body.
