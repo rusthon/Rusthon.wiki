@@ -1,9 +1,6 @@
+CPython2.7 can optionally be embedded in your final exe using the C++ backend.  You include Python.h and can then import `cpython` and interact with the regular Python runtime.  Your exe will be linked to `libpython2.7.so` on Linux.  Methods are called on `PyObject`s using the special `->` syntax.
+
 ![cpythonintegration](http://rusthon.github.io/Rusthon/images/CPythonRusthonC++.svg)
-
-
-Embed CPython in C++ Exe
--------
-Links your final executeable to libpython.
 
 Import the `cpython` module, first initalize this returns the python-thread-state and releases the GIL.
 At the end of your program you need to pass the thread state to `cpython.finalize`.
