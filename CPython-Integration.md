@@ -75,4 +75,10 @@ for pyob in a->somelist:
     elif ispyinstance(pyob, string):
 ```
 
+Index a list, get and set items.  Below converts a std::string to a `pystring` and assigns it to a python list, then the same string is fetched from the list, and converted back to a std::string.
+
+```python
+pyob->somelist[0] = 'hello' as pystring
+a = pyob->somelist[0] as string
+```
 
