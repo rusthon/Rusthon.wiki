@@ -82,3 +82,8 @@ pyob->somelist[0] = 'hello' as pystring
 a = pyob->somelist[0] as string
 ```
 
+Items can be appended to a list using the `append` method.  If the item is a C++ native type, it must be converted with `as` some pytype.
+
+```python
+pyob->somelist->append( value as pyint )
+```
