@@ -2,8 +2,10 @@ A markdown file can contain blocks of Nim code, if you have Nim installed, Rusth
 
 Only Nim functions marked with the pragma `{.cdecl, exportc.}` will be callable from Rusthon code.
 
-[hello_nim.md](https://github.com/rusthon/Rusthon/blob/master/examples/hello_nim.md)
-[nuitka_nim.md](https://github.com/rusthon/Rusthon/blob/master/examples/nuitka_nim.md)
+Examples
+--------
+* [hello_nim.md](https://github.com/rusthon/Rusthon/blob/master/examples/hello_nim.md)
+* [nuitka_nim.md](https://github.com/rusthon/Rusthon/blob/master/examples/nuitka_nim.md)
 
 Syntax
 -------
