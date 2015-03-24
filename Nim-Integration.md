@@ -1,7 +1,9 @@
-A markdown file can contain blocks of Nim code, if you have Nim installed, Rusthon will use it to translate your Nim code to C, and compile a static library that gets linked to the final c++ exe. 
+A markdown file can contain blocks of Nim code, if you have Nim installed, Rusthon will use it to compile a dynamic library that gets linked to the final c++ exe. 
+
 Only Nim functions marked with the pragma `{.cdecl, exportc.}` will be callable from Rusthon code.
 
 [hello_nim.md](https://github.com/rusthon/Rusthon/blob/master/examples/hello_nim.md)
+[nuitka_nim.md](https://github.com/rusthon/Rusthon/blob/master/examples/nuitka_nim.md)
 
 Syntax
 -------
