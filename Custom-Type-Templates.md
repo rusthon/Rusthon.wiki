@@ -9,6 +9,7 @@ JSON Format
 -----------
 The C++ translator type configuration format.  Replace `My*` with your own types.
 
+@myconfig.json
 ```json
 {
 	"vector"   : {
