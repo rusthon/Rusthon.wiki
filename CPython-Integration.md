@@ -84,3 +84,7 @@ Items can be appended to a list using the `append` method.  If the item is a C++
 ```python
 pyob->somelist->append( value as pyint )
 ```
+
+Multi-threaded CPython (no GIL)
+-------------------------------
+We also want to add the option of using a forked version of CPython2.7 that removes the GIL and replaces it with fine grained locks.  Work on the fork is ongoing here: https://github.com/rusthon/Rusthon/wiki/Npthon
