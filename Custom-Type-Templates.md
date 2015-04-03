@@ -35,3 +35,5 @@ The C++ translator type configuration format.  Replace `My*` with your own types
 	}
 }
 ```
+
+note: when using a custom type for weak references you may need to use the builtin `weak.valid(ptr)` to check if the weak pointer is still pointing to a valid instance.  Some smart pointer API's like the one used by Unreal Engine do not allow null pointers, or require a method call to check if the weak reference is valid, using `weak.valid(ptr)` and defining a method for `valid` in the config json is the workaround for this issue.
