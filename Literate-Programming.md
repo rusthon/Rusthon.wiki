@@ -7,6 +7,8 @@ Multiple languages can be embedded in the markdown file, for each fenced code bl
 * rust
 * javascript
 * html
+* java
+* nim
 
 Each code block is assembled, and compiled if required.  This allows you to write clearly documented, client and server code, all in a single file.  Having everything in one place also makes it simpler to audit and secure your code.
 
