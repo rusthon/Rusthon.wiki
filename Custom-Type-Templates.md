@@ -34,7 +34,7 @@ The C++ translator type configuration format.  Replace `My*` with your own types
 		"valid": "myvalid"
 	},
 	"map": {
-		"template": "MyMap<%s>",
+		"template": "MyMap<%s, %s>",
 		"type": "MyMap"
 	}
 }
