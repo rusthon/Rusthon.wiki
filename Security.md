@@ -1,3 +1,5 @@
+![security](http://rusthon.github.io/Rusthon/images/RusthonSecure.svg)
+
 Rusthon allows you assemble code in different languages into a single markdown file.  Each fenced code block can be written in a different language, which then gets compiled and packaged together.
 
 _"Web applications today are written as a poorly-coordinated mishmash of artifacts written in different languages, file formats, and technologies. For example, a web application may consist of JavaScript code on the client, HTML for structure, CSS for presentation, XML for AJAX-style communication, and a mixture of Java, plain text configuration files, and database software on the server,...This diversity increases the cost of developers learning these technologies. It also means that ensuring system-wide safety and security properties in this setting is difficult."_ - Jonathan Aldrich,the creator of the Wyvern, a secure multi-language system.
