@@ -32,6 +32,10 @@ The C++ translator type configuration format.  Replace `My*` with your own types
 		"lock": "mylock",
 		"reset": "myreset",
 		"valid": "myvalid"
+	},
+	"map": {
+		"template": "MyMap<%s>",
+		"type": "MyMap"
 	}
 }
 ```
