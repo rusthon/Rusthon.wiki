@@ -1,5 +1,5 @@
 Macro functions are defined inline with special `with` blocks.
-Below C++ template syntax is assigned to the macro function `T`.
+Below C++ template syntax is used, and assigned to the macro function `T`.
 
 ```python
 with T as "std::vector<int>":
