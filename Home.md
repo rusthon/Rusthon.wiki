@@ -12,3 +12,8 @@ Stable Backends
 ---------------
 * JavaScript
 * C++
+
+Supported Operating Systems
+---------------------------
+* Linux
+* OSX
