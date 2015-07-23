@@ -1,10 +1,47 @@
 The JavaScript backend uses special syntax inspired by Golang to make working with WebWorkers clean and simple.
 
+Define WebWorker Code
+----------------------
+```python
+with webworker:
+  def mywebworkerfunction(a):
+    ...
+  class Something():
+    def send(self, ob):
+       ...
+```
+
+Create a new Worker
+-------------------
+```python
+myworker = spawn( Something() )
+```
+
+
+Send Data to Worker
+-------------------
+sends object to webworker. inside the webworker this calls the `send` method of the spawned class.
+```go
+myworker <- object
+```
+
 Blocking Assignment
 -------------
 Waits until the next message comes from myworker.
 ```go
 result = <- myworker
+```
+
+Calling Worker Functions
+------------------------
+```go
+result = <- mywebworkerfunction(x)
+```
+
+Calling Worker Methods
+------------------------
+```go
+result = <- myworker.somemethod(x)
 ```
 
 Non-blocking Select
@@ -16,14 +53,6 @@ select:
     print result
   case result = <- myworker2:
     print result
-```
-
-Define WebWorker Code
-----------------------
-```python
-with webworker:
-  def mywebworkerfunction(a):
-    ...
 ```
 
 Multiple Return Data
@@ -40,3 +69,27 @@ with webworker:
        self <- 'world'
        return 'foobar'
 ```
+
+Sending and Receiving Class Instances
+-------------------------------------
+When sending or getting data from the worker, data is actually cloned by the browser (using structured cloning), this strips away the `__proto__` attribute of the object and causes it to lose its class prototype, preventing you from calling methods on the sent object.  
+
+The `__proto__` and class of a sent object can automatically be restored, when you statically type the input arguments and return type of the function, the transpiler and runtime will automatically restore the class type, so that you can call methods on the object.  Note: this only happens on the toplevel object, any sub-objects it may contain will not have `__proto__` restored.
+
+```python
+class SharedClass:
+	def foobar(self, x,y,z):
+		return x+y+z
+
+
+with webworker:
+	def somefunction() -> SharedClass:
+		s = SharedClass(10,20,30)
+		return s
+
+	class MyWorker:
+		def send(self, obj:SharedClass ) -> SharedClass:
+			print obj.foobar(1,2,3)
+			return obj
+
+``` 
