@@ -1,3 +1,13 @@
+gotchas
+-------
+* methods can not be directly passed as callback functions, because in javascript you need to worry about the calling-context-of-this.  To properly pass a method as a callback use `bind` like this: `F( ob.mymethod.bind(ob) )` where `F` is a function that takes a callback.
+* dictionary (object) keys are always strings, however the builtin method `mydict.keys()` will return an array of numbers if all the keys are string integers, this allows you to do things like `max( mydict.keys() )` to get the key of the highest number.
+* when using external libraries, you must use `new SomeClass()` to create instances.
+
+specialized syntax
+------------------
+* https://github.com/rusthon/Rusthon/wiki/WebWorker-Syntax
+* https://github.com/rusthon/Rusthon/wiki/Macro-Functions
 
 classes
 --------
