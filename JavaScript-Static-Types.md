@@ -37,3 +37,8 @@ Gotchas
 * the `float` type is valid for any number, because JavaScript always stores all numbers as floats, and a literal like `1.0` will be shortened to `1` when coerced to a string.
 * the `int` type checks if `.` appears in the number when converted to a string.
 * only the first element of a typed array is check to see if it is of the correct type
+* inside a webworker the static type syntax is used for runtime class restoration, and not for runtime type checking.
+
+Examples
+---------
+* https://github.com/rusthon/Rusthon/blob/master/examples/javascript_static_types.md
