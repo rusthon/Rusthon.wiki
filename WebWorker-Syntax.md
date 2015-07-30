@@ -74,7 +74,12 @@ Sending and Receiving Class Instances
 -------------------------------------
 When sending or getting data from the worker, data is actually cloned by the browser (using structured cloning), this strips away the `__proto__` attribute of the object and causes it to lose its class prototype, preventing you from calling methods on the sent object.  
 
-The `__proto__` and class of a sent object can automatically be restored, when you statically type the input arguments and return type of the function, the transpiler and runtime will automatically restore the class type, so that you can call methods on the object.  Note: this only happens on the toplevel object, any sub-objects it may contain will not have `__proto__` restored.
+The `__proto__` and class of a sent object can automatically be restored, when you statically type the input arguments and return type of the function, the transpiler and runtime will automatically restore the class type, so that you can call methods on the object.  
+
+Gotchas
+-------
+* restoring the `__proto__` attribute only happens on the toplevel object, so any sub-objects it may contain will not have `__proto__` restored.
+* when static types are used outside of the webworker, they are instead used for runtime type checking, and not for restoring the `__proto__` attribute and the class of the object. https://github.com/rusthon/Rusthon/wiki/JavaScript-Static-Types
 
 ```python
 class SharedClass:
