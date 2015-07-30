@@ -2,6 +2,9 @@ The JavaScript backend uses special syntax inspired by Golang to make working wi
 
 Define WebWorker Code
 ----------------------
+Any code blocked under `with webworker:` is split off and injected into the webworker when it is spawned.  Note that the webworker also copies all functions and classes from the main thread's namespace into the webworker, this way you do not need worry about splitting apart your code and using [importScripts](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#Importing_scripts_and_libraries) inside the webworker.
+
+
 ```python
 with webworker:
   def mywebworkerfunction(a):
@@ -80,6 +83,7 @@ Gotchas
 -------
 * restoring the `__proto__` attribute only happens on the toplevel object, so any sub-objects it may contain will not have `__proto__` restored.
 * when static types are used outside of the webworker, they are instead used for runtime type checking, and not for restoring the `__proto__` attribute and the class of the object. https://github.com/rusthon/Rusthon/wiki/JavaScript-Static-Types
+* webworkers are not builtin to NodeJS, so they do not work server side.
 
 ```python
 class SharedClass:
@@ -97,4 +101,11 @@ with webworker:
 			print obj.foobar(1,2,3)
 			return obj
 
-``` 
+```
+
+Examples
+--------
+* https://github.com/rusthon/Rusthon/blob/master/examples/javascript_webworkers.md
+* https://github.com/rusthon/Rusthon/blob/master/examples/javascript_webworkers_advanced.md
+* https://github.com/rusthon/Rusthon/blob/master/examples/javascript_webworkers_classes.md
+* https://github.com/rusthon/Rusthon/blob/master/examples/javascript_timeout_webworkers.md
