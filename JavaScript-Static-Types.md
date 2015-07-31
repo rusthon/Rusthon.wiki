@@ -1,3 +1,5 @@
+Why use static type checking in JavaScript?  [see this post](http://rusthon-lang.blogspot.com/2015/07/javascript-backend-static-type-syntax.html)
+
 The JavaScript backend by default will inject code that checks the type of function arguments at runtime.  The runtime type checking is applied to any statically typed arguments in a function.
 ```python
 def myfunction( a:int, b:float, c:string, d:MyClass ):
