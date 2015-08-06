@@ -31,3 +31,18 @@ def main():
 ```
 For more info on debugging, see: 
 https://github.com/rusthon/Rusthon/wiki/JavaScript-Debugger
+
+@bind()
+--------
+The `@bind()` decorator is used as a shortcut to assign a function to something.  If you want to add a method to a class on an external library, you can do it like this:
+```python
+@bind(THREE.Camera.prototype.mymethod)
+def mymethod():
+  pass
+```
+Above is the same thing as doing this:
+```python
+def mymethod():
+  pass
+THREE.Camera.prototype.mymethod = mymethod
+```
