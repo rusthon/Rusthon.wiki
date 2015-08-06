@@ -1,4 +1,6 @@
-By default the Javascript backend will transpile your code and insert runtime checks to catch any errors thrown for each expression in your code.  When an uncaught error is thrown, the runtime checker will trap the error and parse the trace-back and display it in human readable form inside an HTML based debug overlay.  The debug overlay also displays the source code of the caller and callee functions that raise the exception, you can edit this code and it will update the live functions (no need to recompile and reload your app).  This allows you to quickly fix your code, and bypass having to use the Chrome Developer Tools.
+![](http://4.bp.blogspot.com/-2mV3vn-135M/VcKbGBCaIHI/AAAAAAAAB6A/nWEa3bgTjNs/s640/jsdebugger-ace.png)
+
+By default the Javascript backend will transpile your code and insert runtime checks to catch any errors thrown for each expression in your code.  When an uncaught error is thrown, the runtime checker will trap the error and parse the trace-back and display it in human readable form inside an HTML based debug overlay.  The debug overlay also displays the source code of the caller and callee functions that raised the exception, you can edit this code and it will update the live functions (no need to recompile and reload your app).  This allows you to quickly fix your code, and bypass having to use the Chrome Developer Tools.
 
 note: to remove the runtime checking and debugger overhead, transpile your project with the command line option `--release`
 
