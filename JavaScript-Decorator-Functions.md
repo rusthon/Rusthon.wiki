@@ -18,3 +18,16 @@ The example above changes `myfunc` to use `foo`
 You can also pass a string to the `redefine` method, the string must be JavaScript, not Python (the transpiler is not available at runtime).
 
 https://github.com/rusthon/Rusthon/blob/master/examples/javascript_redefine_function.md
+
+@debugger
+-----------
+This decorator only has an effect when using NW.js to test your application.  It is applied to the entry point function of your program, and it takes care of opening the Chrome DevTools window just before your function loads, then when you set `debugger.breakpoints` to true, your program will halt on any uncaught exceptions.
+```python
+debugger.breakpoints = True
+
+@debugger
+def main():
+  ...
+```
+For more info on debugging, see: 
+https://github.com/rusthon/Rusthon/wiki/JavaScript-Debugger
