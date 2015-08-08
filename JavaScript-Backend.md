@@ -2,7 +2,22 @@ gotchas
 -------
 * methods can not be directly passed as callback functions, because in javascript you need to worry about the calling-context-of-this.  To properly pass a method as a callback use `bind` like this: `F( ob.mymethod.bind(ob) )` where `F` is a function that takes a callback.
 * dictionary (object) keys are always strings, however the builtin method `mydict.keys()` will return an array of numbers if all the keys are string integers, this allows you to do things like `max( mydict.keys() )` to get the key of the highest number.
+* class attributes must be accessed using their class names like this `MyClass.somevar`, you can not use this form `self.somevar`.
 * when using external libraries, you must use `new SomeClass()` to create instances.
+* python is a very type safe language, while javascript is not.  In regular python `1+"2"` will raise `TypeError: unsupported operand type(s) for +: 'int' and 'str'`.  While in javascript `1+"2"` causes no error at all, and instead returns `"12"`.  The transpiler currently does not check for these types of mistakes, so it is up to you to not make them.  As a workaround you can use static typing, and trap type errors when calling functions.
+
+workaround for bad javascript type safety
+### 
+javascript allows you to create `c` which becomes `"12"` and is an error,
+a runtime error will be raised when `c` is passed to `somefunc` because it requires an integer.
+```python
+def somefunc( x:int ):
+  ...
+a = 1
+b = "2"
+c = a + b
+somefunc( c )
+```
 
 specialized syntax
 ------------------
