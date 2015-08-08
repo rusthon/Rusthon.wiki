@@ -10,7 +10,7 @@ specialized syntax
 * https://github.com/rusthon/Rusthon/wiki/Macro-Functions
 * https://github.com/rusthon/Rusthon/wiki/JavaScript-Static-Types
 
-classes
+features
 --------
 * multiple inheritance
 * operator overloading (explicit)
