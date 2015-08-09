@@ -1,5 +1,6 @@
 gotchas
 -------
+* a `list` and `tuple` are the same type, both are translated into regular javascript arrays. 
 * methods can not be directly passed as callback functions, because in javascript you need to worry about the calling-context-of-this.  To properly pass a method as a callback use `bind` like this: `F( ob.mymethod.bind(ob) )` where `F` is a function that takes a callback.
 * dictionary (object) keys are always strings, however the builtin method `mydict.keys()` will return an array of numbers if all the keys are string integers, this allows you to do things like `max( mydict.keys() )` to get the key of the highest number.
 * class attributes must be accessed using their class names like this `MyClass.somevar`, you can not use this form `self.somevar`.
