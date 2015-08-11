@@ -46,3 +46,41 @@ def mymethod():
   pass
 THREE.Camera.prototype.mymethod = mymethod
 ```
+
+@property
+---------
+The decorator `@property` can be used to mark a function inside a class as a "getter" function
+```python
+class A:
+  @property
+  def x(self):
+    return 1
+a = A()
+assert a.x == 1
+```
+To define a setter you use the getter name as a decorator + `.setter`
+```python
+class A:
+  @property
+  def x(self):
+    return 1
+  @x.setter
+  def f(self, value):
+    self._hidden = value
+```
+
+@getter and @setter
+-------
+The decorators `@getter` and `@setter` can be used instead of the python standard `@property` to define getter and setter functions.  It works the same but is just shorter and more clear.
+Note that the name of the getter or setter functions must be the same name, the property name.
+
+```python
+class A:
+  @getter
+  def x(self):
+    return 1
+  @setter
+  def x(self, value):
+    self._hidden = value
+```
+https://github.com/rusthon/Rusthon/blob/master/examples/javascript_classes.md
