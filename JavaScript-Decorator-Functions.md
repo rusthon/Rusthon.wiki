@@ -49,7 +49,11 @@ THREE.Camera.prototype.mymethod = mymethod
 
 @property
 ---------
-The decorator `@property` can be used to mark a function inside a class as a "getter" function
+The decorator `@property` can be used to mark a function inside a class as a "getter" function.
+more info:
+* http://www.programiz.com/python-programming/property
+* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty
+
 ```python
 class A:
   @property
