@@ -16,6 +16,7 @@ workarounds
 -----------
 
 * bad javascript type safety
+
 javascript allows you to create `c` which becomes `"12"` and is an error,
 a runtime error will be raised when `c` is passed to `somefunc` because it requires an integer.
 ```python
@@ -28,6 +29,7 @@ somefunc( c )
 ```
 
 * using variables as dict keys
+
 in regular python this is perfectly valid:
 ```python
 something = ['foo', 'bar']
