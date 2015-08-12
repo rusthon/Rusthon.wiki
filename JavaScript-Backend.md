@@ -17,7 +17,7 @@ In general, the basic limitations of the JavaScript backend are constrained and 
 workarounds
 -----------
 
-* bad javascript type safety
+* __bad javascript type safety__
 
 javascript allows you to create `c` which becomes `"12"` and is an error,
 a runtime error will be raised when `c` is passed to `somefunc` because it requires an integer.
@@ -30,7 +30,7 @@ c = a + b
 somefunc( c )
 ```
 
-* using variables as dict keys
+* __using variables as dict keys__
 
 in regular python this is perfectly valid:
 ```python
@@ -52,6 +52,21 @@ for KEY in something:
    objects.append( ob )
 ```
 above `objects` will be: `[{'foo':1}, {'bar':1}]`
+
+* __class attributes that refer to other class attributes__
+
+the following is valid python, but will fail in Rusthon.
+```python
+class MyClass:
+  A = 1
+  B = A + 1
+```
+in order for above to work in Rusthon the class name must be used to refer to `A`, like this:
+```python
+class MyClass:
+  A = 1
+  B = MyClass.A + 1
+```
 
 
 specialized syntax
