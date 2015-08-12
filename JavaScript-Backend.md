@@ -2,7 +2,7 @@ gotchas
 -------
 In general, the basic limitations of the JavaScript backend are constrained and differ from regular Python in much the same way as [RapydScript](http://www.rapydscript.com/).  Note that Rusthon's JS backend and RapydScript can be used together, and work well when mixed together, see this [example](https://github.com/rusthon/Rusthon/blob/master/examples/hello_rapydscript.md)
 
-* the only form of string replacement that is support is `"%s" %n`.  The `string.format` method is not supported.  If you want fancy string replacement, then you can directly use [sprintf.js](https://github.com/alexei/sprintf.js)
+* the only form of string replacement that is supported is `"%s" %n`.  The `string.format` method is not supported.  If you want fancy string replacement, then you can directly use [sprintf.js](https://github.com/alexei/sprintf.js)
 * a `list` and `tuple` are the same type, both are translated into regular javascript arrays. 
 * a `tuple` can not be used as a dictionary key.
 * an `object` can not be used as a dictionary key. [more info](http://bolinfest.com/javascript/misunderstood.html)
