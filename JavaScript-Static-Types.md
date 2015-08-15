@@ -33,6 +33,67 @@ def F( mycallback:func(int float)(string) ):
 ```
 In the example above the function `F` must be given as the first argument a callback function that takes two arguments, the first is an `int` and the second is a `float`, and returns a `string`.  note: the arguments are space separated.
 
+Dict
+-------
+Typed dictionaries, (hash maps) are checked at runtime when passed to a function with the argument type given as: `map[KEY_TYPE]VALUE_TYPE`.  Note, the object is a standard javascript Object (with two hidden properties), and it is compatible with external javascript libraries.
+
+input
+##
+```go
+def foo( d:map[string]int ):
+	print d
+	print 'foo OK'
+
+def bar( d:map[int]string ):
+	print d
+	print 'bar OK'
+
+def test():
+	a = map[string]int{}
+	a['x'] = 1
+	a['y'] = 2
+
+	b = map[int]string{
+		10 : 'w',
+		11 : 'z'
+	}
+
+	foo( a )
+	bar( b )
+```
+
+output
+## 
+```javascript
+var foo =  function foo(d)
+{
+	if (d.__keytype__ != "string") {throw new TypeError("invalid dict key type")};
+	if (d.__valuetype__ != "int") {throw new TypeError("invalid dict value type")};
+	𝑷𝒓𝒊𝒏𝒕(d);
+	𝑷𝒓𝒊𝒏𝒕("foo OK");
+}
+foo.args = ["map[string]int"];
+
+var bar =  function bar(d)
+{
+	if (d.__keytype__ != "int") {throw new TypeError("invalid dict key type")};
+	if (d.__valuetype__ != "string") {throw new TypeError("invalid dict value type")};
+	𝑷𝒓𝒊𝒏𝒕(d);
+	𝑷𝒓𝒊𝒏𝒕("bar OK");
+}
+bar.args = ["map[int]string"];
+
+var test = function test()
+{
+	var a,b;
+	a = 𝑫𝒊𝒄𝒕({  }, { copy:false ,keytype:"string",valuetype:"int" });
+	a["x"] = 1;
+	a["y"] = 2;
+	b = 𝑫𝒊𝒄𝒕({ 10:"w", 11:"z" }, { copy:false, keytype:"int" ,valuetype:"string" });
+	foo(a);
+	bar(b);
+}
+```
 
 Gotchas
 --------
