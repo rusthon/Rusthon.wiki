@@ -1,3 +1,6 @@
+The command line option `--literate-unicode` enables unicode variable names in the output javascript.
+
+
 This is a spec that makes some suggestions how to implement a unicode language that is output from a transpiler into JavaScript.
 
 Some of the spec comes from a Python-to-JavaScript perspective, other parts are generic.
