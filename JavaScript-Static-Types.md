@@ -105,3 +105,4 @@ Gotchas
 Examples
 ---------
 * https://github.com/rusthon/Rusthon/blob/master/examples/javascript_static_types.md
+* https://github.com/rusthon/Rusthon/blob/master/examples/javascript_typed_dict.md
