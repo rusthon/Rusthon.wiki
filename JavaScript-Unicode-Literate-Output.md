@@ -1,5 +1,14 @@
-The command line option `--literate-unicode` enables unicode variable names in the output javascript.
+The command line option `--literate-unicode` enables unicode variable names in the output javascript.  To check if the unicode characters are valid in javascript, go to: https://mothereff.in/js-variables
 
+Note that mini-macros can use any unicode characters, and the option `--literate-unicode` is not required, this is because the mini-macro name is replaced by the macro definition at compile time.
+
+Examples
+---------
+* https://github.com/rusthon/Rusthon/blob/master/examples/hello_literate_unicode.md
+
+
+Transpiler Spec
+---------------
 
 This is a spec that makes some suggestions how to implement a unicode language that is output from a transpiler into JavaScript.
 
