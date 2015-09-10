@@ -22,6 +22,20 @@ Named keyword arguments will set those attributes on `elt` by calling `setAttrib
 ```c++
 elt->( id="foo", bar="helloworld" )
 ```
+Create New Element
+-----------------
+HTMLDocument prototype type is overloaded so that you can use `->` to create new elements and get elements by id.  The example below creates a new `div` element.
+
+```c++
+document->('div')
+```
+
+Get Element By ID
+-----------------
+A string prefixed with `#` is considered to be an ID, and will `document.getElementById` will be used to return the element.
+```c++
+document->('#myid')
+```
 
 Examples
 ---------
