@@ -73,6 +73,7 @@ class MyClass:
 
 specialized syntax
 ------------------
+* https://github.com/rusthon/Rusthon/wiki/JavaScript-DOM-Syntax
 * https://github.com/rusthon/Rusthon/wiki/WebWorker-Syntax
 * https://github.com/rusthon/Rusthon/wiki/Macro-Functions
 * https://github.com/rusthon/Rusthon/wiki/JavaScript-Static-Types
