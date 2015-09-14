@@ -1,3 +1,7 @@
+regression test results
+------------------------
+* https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-javascript.md
+
 gotchas
 -------
 In general, the basic limitations of the JavaScript backend are constrained and differ from regular Python in much the same way as [RapydScript](http://www.rapydscript.com/).  Note that Rusthon's JS backend and RapydScript can be used together, and work well when mixed together, see this [example](https://github.com/rusthon/Rusthon/blob/master/examples/hello_rapydscript.md)
