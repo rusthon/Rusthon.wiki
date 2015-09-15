@@ -1,6 +1,13 @@
 regression test results
 ------------------------
-* https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-javascript.md
+* [calling](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-calling.md)
+* [dict](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-dict.md)
+* [lang](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-lang.md)
+* [list](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-list.md)
+* [loop](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-loop.md)
+* [set](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-set.md)
+* [str](https://github.com/rusthon/Rusthon/blob/master/regtests/regtest-report-js-str.md)
+
 
 gotchas
 -------
