@@ -1,8 +1,8 @@
 Rusthon
 ------------
-Rusthon is a pythonic language with some extra syntax inspired by Go, JavaScript, Rust and C++.  Rusthon is written in Python, and uses the native AST parser, and so is able to parse all valid Python code.  Some of the dynamic features of Python are lost in translation, depending on the backend.  The JavaScript backend is able to preserve most of the dynamic semantics, and allows you to write standard untyped Python code as you normally would.  Dynamic features are restricted when using the other backends: Go, Rust, and C++; and they require you write fully typed Python code, and be aware of the dynamic and semantic limitations of the given backend.
+![](http://1.bp.blogspot.com/-yvJm4JSXb-U/Vfis73YKw7I/AAAAAAAACBw/y1n-NTqxo0E/s640/rusthon-alpha.png)
 
-Rusthon is targeted for generation of human readable and human editable code.  Unlike other transpilers, like Haxe, that spit out tons of boiler plate code, mangle your classes, require a huge runtime, and basically turn your program into an unreadable mess.  Rusthon generates clean code that maps as directly as possible to the target backend.  
+Rusthon is a pythonic language with some extra syntax inspired by Go, JavaScript, Rust and C++.  Rusthon is written in Python, and uses the native Python AST parser, and so is able to parse all valid Python code.  Not all Python code that can be parsed by the AST parser is valid in Rusthon, because of the less dynamic nature of target languages.
 
 Minimal Runtime
 ---------------
@@ -12,6 +12,8 @@ Stable Backends
 ---------------
 * JavaScript
 * C++
+* Go
+* Rust
 
 Supported Operating Systems
 ---------------------------
