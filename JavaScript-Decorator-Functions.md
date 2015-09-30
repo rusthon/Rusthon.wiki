@@ -2,6 +2,13 @@ You can define your own custom decorator functions, and they work as they normal
 
 The JavaScript backend also defines some special decorators you can use to trigger some options.  The following special decorators are applied at transpile time, not runtime.
 
+@locals
+-------
+Enables saving local variables of the function to `.locals` property of the function, this is updated each call.
+
+https://github.com/rusthon/Rusthon/blob/master/regtests/lang/func_locals.py
+
+
 @redef
 -------
 Marks a function as redefinable at runtime, even when the `--release` options is used.
